@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FLOWERA — Gifts & Flowers</title>
+  <meta name="description" content="Flowera • Premium gifts, fresh flowers, cakes & plants. Same-day delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;--card:#101217;--muted:#6b7280;--text:#0f172a;--white:#fff;
+      --brand:#e11d48; /* rose-600 */
+      --brand-700:#be123c;--brand-100:#ffe4e6;--accent:#22c55e;--warning:#f59e0b;
+      --ring: 0 0 0 3px rgba(225,29,72,.25);
+      --radius:18px;--shadow:0 8px 30px rgba(2,6,23,.12)
+    }
+    [data-theme="dark"]{--bg:#0b0f14;--card:#0f172a;--text:#e5e7eb;--white:#0b0f14;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto; color:var(--text);background:#fafafa}
+    [data-theme="dark"] body{background:linear-gradient(180deg,#0b0f14,#0b0f14 60%,#0a0d12)}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1200px,92%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:999px;padding:.9rem 1.2rem;font-weight:600;cursor:pointer;transition:.25s all;box-shadow:var(--shadow)}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-primary:hover{transform:translateY(-1px);background:var(--brand-700)}
+    .btn-outline{background:transparent;border:1px solid rgba(2,6,23,.1);color:var(--text)}
+    .btn-icon{width:42px;height:42px;display:inline-grid;place-items:center;border-radius:999px;background:rgba(2,6,23,.06)}
+    header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border-bottom:1px solid rgba(2,6,23,.06)}
+    [data-theme="dark"] header.nav{background:rgba(15,23,42,.6);border-color:rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .brand-badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:radial-gradient(60% 90% at 30% 20%,#fff, rgba(255,255,255,.6) 35%, transparent 60%) ,linear-gradient(135deg,#fb7185,#e11d48,#a21caf); color:#fff; box-shadow:0 8px 24px rgba(225,29,72,.35)}
+    .nav-actions{display:flex;align-items:center;gap:.6rem}
+    .search{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid rgba(2,6,23,.08);padding:.6rem .8rem;border-radius:999px;min-width:260px}
+    [data-theme="dark"] .search{background:#0b1324;border-color:rgba(255,255,255,.08);color:#e5e7eb}
+    .search input{border:none;outline:none;flex:1;background:transparent}
+
+    .hero{position:relative;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:3.2rem 0}
+    .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 .8rem}
+    .sub{color:var(--muted);max-width:50ch}
+    .hero-art{position:relative;height:360px;border-radius:var(--radius);background:
+      radial-gradient(1200px 400px at 50% -10%, #ffe4e6 0%, transparent 60%),
+      linear-gradient(135deg,#fda4af,#fecaca 30%,#fce7f3);
+      display:grid;place-items:center;box-shadow:var(--shadow)}
+    [data-theme="dark"] .hero-art{background:
+      radial-gradient(1200px 400px at 50% -10%, rgba(225,29,72,.4) 0%, transparent 60%),
+      linear-gradient(135deg,#111827,#0b1324)}
+    .hero-bouquet{font-size:7rem;filter:drop-shadow(0 14px 24px rgba(225,29,72,.35))}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;background:var(--brand-100);color:#9f1239;font-weight:700;border-radius:999px;padding:.4rem .7rem;margin-bottom:.9rem}
+    [data-theme="dark"] .pill{background:rgba(225,29,72,.15);color:#fecdd3}
+
+    .badges{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .7rem;border-radius:999px;border:1px solid rgba(2,6,23,.08);background:#fff}
+    [data-theme="dark"] .badge{background:#0b1324;border-color:rgba(255,255,255,.08);color:#cbd5e1}
+
+    .section{padding:2.5rem 0}
+    .section h2{margin:0 0 1rem;font-size:clamp(1.4rem,3vw,2rem)}
+
+    .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 1.2rem}
+    .chip{padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(2,6,23,.08);background:#fff;cursor:pointer}
+    .chip.active{background:var(--brand);color:#fff;border-color:transparent}
+    [data-theme="dark"] .chip{background:#0b1324;border-color:rgba(255,255,255,.08);color:#cbd5e1}
+
+    .grid{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem}
+    @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:992px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+    .card{border-radius:22px;background:#fff;border:1px solid rgba(2,6,23,.08);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    [data-theme="dark"] .card{background:#0b1324;border-color:rgba(255,255,255,.08)}
+    .img{height:220px;display:grid;place-items:center;position:relative}
+    .img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.1),transparent 50%)}
+    .img span{font-size:4rem}
+    .card-body{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+    .price{font-weight:800}
+    .muted{color:var(--muted)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+    .qty{display:inline-flex;align-items:center;border:1px solid rgba(2,6,23,.1);border-radius:12px;overflow:hidden}
+    .qty button{background:transparent;border:none;padding:.4rem .6rem;cursor:pointer}
+
+    .drawer{position:fixed;inset:0 0 0 auto; width:min(420px,96%);background:#fff;transform:translateX(100%);transition:.35s;z-index:60;box-shadow:-16px 0 40px rgba(2,6,23,.18)}
+    [data-theme="dark"] .drawer{background:#0b1324}
+    .drawer.open{transform:none}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1rem;position:sticky;top:0;background:inherit;border-bottom:1px solid rgba(2,6,23,.08)}
+    .drawer-body{padding:1rem;display:flex;flex-direction:column;gap:1rem;max-height:70vh;overflow:auto}
+    .line{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;padding:.8rem 1rem;border-radius:999px;background:#0ea5e9;color:#fff;box-shadow:var(--shadow);transition:.35s;z-index:70}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;place-items:center;z-index:70}
+    .modal.open{display:grid}
+    .modal-card{background:#fff;border-radius:18px;padding:1rem 1rem 1.2rem;width:min(560px,92%);box-shadow:var(--shadow)}
+    [data-theme="dark"] .modal-card{background:#0b1324;color:#e5e7eb}
+
+    .footer{padding:2rem 0;border-top:1px solid rgba(2,6,23,.08);color:var(--muted)}
+
+    .kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    @media(min-width:768px){.kpi{grid-template-columns:repeat(4,1fr)}}
+    .kcard{border-radius:16px;padding:1rem;background:#fff;border:1px solid rgba(2,6,23,.08)}
+    [data-theme="dark"] .kcard{background:#0b1324}
+
+    .newsletter{display:grid;grid-template-columns:1fr auto;gap:.6rem}
+    .newsletter input{padding:.8rem 1rem;border-radius:999px;border:1px solid rgba(2,6,23,.12);background:#fff}
+    [data-theme="dark"] .newsletter input{background:#0b1324;color:#e5e7eb;border-color:rgba(255,255,255,.08)}
+
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-badge">🌺</div>
+        <div>
+          <div style="font-size:1.1rem;letter-spacing:.04em">FLOWERA</div>
+          <small class="muted" style="font-weight:600">Gifts • Flowers • Cakes</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="search" placeholder="Search roses, cakes, plants…" />
+        </div>
+        <button id="themeToggle" class="btn-icon" title="Toggle theme">🌓</button>
+        <button id="openCart" class="btn btn-primary" title="Open cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 12.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span id="cartCount" style="margin-left:.4rem">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container wrap">
+      <div>
+        <div class="pill">Same‑day delivery • 2‑hour slots</div>
+        <h1>Premium Flowers & Thoughtful Gifts, handcrafted by <span style="color:var(--brand)">Flowera</span>.</h1>
+        <p class="sub">From classic rose bouquets to personalized hampers, make every moment unforgettable. Ethically sourced blooms, artisan cakes, and curated gifts.</p>
+        <div style="display:flex;gap:.8rem;margin-top:1rem;flex-wrap:wrap">
+          <a href="#shop" class="btn btn-primary">Shop Bestsellers</a>
+          <a href="#collections" class="btn btn-outline">Browse Collections</a>
+        </div>
+        <div class="badges">
+          <div class="badge">🚚 Free delivery above ₹799</div>
+          <div class="badge">💳 COD & UPI available</div>
+          <div class="badge">🎁 Custom notes</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-bouquet">💐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="section">
+    <div class="container kpi">
+      <div class="kcard"><div class="muted">Cities</div><div style="font-size:1.8rem;font-weight:800">35+</div></div>
+      <div class="kcard"><div class="muted">Happy Customers</div><div style="font-size:1.8rem;font-weight:800">1.2M</div></div>
+      <div class="kcard"><div class="muted">Products</div><div style="font-size:1.8rem;font-weight:800">650+</div></div>
+      <div class="kcard"><div class="muted">Avg. Rating</div><div style="font-size:1.8rem;font-weight:800">4.8★</div></div>
+    </div>
+  </section>
+
+  <!-- COLLECTION FILTERS -->
+  <section id="collections" class="section">
+    <div class="container">
+      <h2>Shop by Collection</h2>
+      <div class="filters" id="categoryChips"></div>
+      <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.8rem 0 1.2rem">
+        <label class="muted">Sort</label>
+        <select id="sort" style="padding:.6rem;border-radius:12px;border:1px solid rgba(2,6,23,.12)">
+          <option value="pop">Most popular</option>
+          <option value="lh">Price: Low to High</option>
+          <option value="hl">Price: High to Low</option>
+          <option value="new">Newest</option>
+        </select>
+        <label class="muted" style="margin-left:1rem">Price</label>
+        <input id="priceRange" type="range" min="299" max="2999" step="50" value="2999"/>
+        <span id="priceBadge" class="badge">Up to ₹2999</span>
+      </div>
+      <div id="shop" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;align-items:center">
+      <div>
+        <h2>Stay in bloom 🌸</h2>
+        <p class="sub">Get drops on festive offers, midnight delivery & new collections.</p>
+        <div class="newsletter">
+          <input id="newsEmail" type="email" placeholder="you@example.com" />
+          <button id="newsBtn" class="btn btn-primary">Subscribe</button>
+        </div>
+      </div>
+      <div class="hero-art" style="height:220px"><div style="font-size:4rem">🎂🌿🎁</div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container" style="display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center">
+      <div>© <span id="year"></span> Flowera. All rights reserved.</div>
+      <div style="display:flex;gap:.6rem">
+        <a href="#" class="badge">Privacy</a>
+        <a href="#" class="badge">Terms</a>
+        <a href="#" class="badge">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <aside id="cart" class="drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3 style="margin:0">Your Cart</h3>
+      <button id="closeCart" class="btn-icon" aria-label="Close">✖</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartLines"></div>
+      <div class="line"><span class="muted">Subtotal</span><strong id="subTotal">₹0</strong></div>
+      <div class="line"><span class="muted">Delivery</span><span id="delivery">₹0</span></div>
+      <div class="line">
+        <div style="display:flex;gap:.4rem;align-items:center">
+          <span class="muted">Coupon</span>
+          <small class="badge">Use <strong>FLOWERA10</strong></small>
+        </div>
+        <input id="coupon" placeholder="Enter code" style="padding:.4rem .6rem;border-radius:10px;border:1px solid rgba(2,6,23,.12);width:130px"/>
+      </div>
+      <div class="line" style="border-top:1px dashed rgba(2,6,23,.12);padding-top:.6rem"><span>Total</span><strong id="grand">₹0</strong></div>
+      <button id="checkout" class="btn btn-primary" style="width:100%">Checkout</button>
+      <button id="clear" class="btn btn-outline" style="width:100%">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal-card">
+      <div class="line" style="margin-bottom:.6rem">
+        <h3 style="margin:0">Complete your order</h3>
+        <button id="closeModal" class="btn-icon">✖</button>
+      </div>
+      <form id="checkoutForm" class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem">
+        <input required name="name" placeholder="Full name" style="grid-column:span 1;padding:.7rem;border-radius:12px;border:1px solid rgba(2,6,23,.12)">
+        <input required name="phone" placeholder="Phone" pattern="[0-9]{10}" title="10 digit number" style="grid-column:span 1;padding:.7rem;border-radius:12px;border:1px solid rgba(2,6,23,.12)">
+        <input required name="address" placeholder="Address" style="grid-column:1/-1;padding:.7rem;border-radius:12px;border:1px solid rgba(2,6,23,.12)">
+        <select name="slot" required style="grid-column:1/-1;padding:.7rem;border-radius:12px;border:1px solid rgba(2,6,23,.12)">
+          <option value="">Select delivery slot</option>
+          <option>Today 2–4 PM</option>
+          <option>Today 6–8 PM</option>
+          <option>Tomorrow Morning</option>
+        </select>
+        <button class="btn btn-primary" style="grid-column:1/-1;justify-content:center">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Added to cart</div>
+
+  <script>
+    // ---------- Data ----------
+    const products = [
+      {id:1, name:'Classic Red Roses (20)', price:799, cat:'Flowers', rating:4.9, pop:98, tags:['roses','love','anniversary'], emoji:'🌹', color:'#ffe4e6', date:'2025-09-11'},
+      {id:2, name:'Mixed Tulip Bouquet', price:1299, cat:'Flowers', rating:4.8, pop:86, tags:['tulip','birthday'], emoji:'🌷', color:'#fef9c3', date:'2025-08-02'},
+      {id:3, name:'Chocolate Truffle Cake 1kg', price:999, cat:'Cakes', rating:4.7, pop:90, tags:['cake','chocolate'], emoji:'🎂', color:'#fde68a', date:'2025-07-15'},
+      {id:4, name:'Succulent in Ceramic', price:599, cat:'Plants', rating:4.6, pop:73, tags:['plant','desk'], emoji:'🌵', color:'#d1fae5', date:'2025-10-03'},
+      {id:5, name:'Rose & Ferrero Hamper', price:1599, cat:'Combos', rating:4.8, pop:92, tags:['hamper','ferrero'], emoji:'🎁', color:'#fce7f3', date:'2025-09-28'},
+      {id:6, name:'Personalized Photo Mug', price:499, cat:'Personalized', rating:4.5, pop:65, tags:['mug','custom'], emoji:'☕', color:'#e0f2fe', date:'2025-10-20'},
+      {id:7, name:'Lilies of the Day', price:1399, cat:'Flowers', rating:4.8, pop:84, tags:['lily'], emoji:'🌼', color:'#f5f5f4', date:'2025-08-25'},
+      {id:8, name:'Midnight Delivery Add-on', price:299, cat:'Add-ons', rating:4.4, pop:40, tags:['delivery'], emoji:'🌙', color:'#ddd6fe', date:'2025-06-02'},
+      {id:9, name:'Money Plant (Golden Pothos)', price:549, cat:'Plants', rating:4.7, pop:77, tags:['plant','vastu'], emoji:'🌿', color:'#dcfce7', date:'2025-09-09'},
+      {id:10, name:'Black Forest Cake 1/2kg', price:649, cat:'Cakes', rating:4.6, pop:70, tags:['cake'], emoji:'🍰', color:'#fee2e2', date:'2025-09-01'},
+      {id:11, name:'Rakhi Special Combo', price:1199, cat:'Combos', rating:4.7, pop:82, tags:['festival'], emoji:'🪢', color:'#fef3c7', date:'2025-07-30'},
+      {id:12, name:'Premium Orchid Bunch', price:1699, cat:'Flowers', rating:4.9, pop:94, tags:['orchid','premium'], emoji:'💐', color:'#ede9fe', date:'2025-10-29'},
+    ];
+
+    const state = {
+      query:'', cat:'All', sort:'pop', priceMax:2999,
+      cart: JSON.parse(localStorage.getItem('flowera_cart')||'{}'),
+      wish: JSON.parse(localStorage.getItem('flowera_wish')||'[]')
+    };
+
+    // ---------- UI Helpers ----------
+    const $ = s => document.querySelector(s);
+    const shopEl = $('#shop');
+    const toast = $('#toast');
+    const cartBtn = $('#openCart');
+    const cartEl = $('#cart');
+    const priceBadge = $('#priceBadge');
+
+    function money(n){return '₹'+n}
+    function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1200)}
+
+    // ---------- Render Filters ----------
+    const cats = ['All', ...Array.from(new Set(products.map(p=>p.cat)))]
+    const catWrap = document.getElementById('categoryChips');
+    cats.forEach(c=>{
+      const b = document.createElement('button');
+      b.className='chip'+(c==='All'?' active':''); b.textContent=c; b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); b.classList.add('active'); state.cat=c; render()};
+      catWrap.appendChild(b);
+    })
+
+    // ---------- Render Products ----------
+    function card(p){
+      const inWish = state.wish.includes(p.id);
+      return `<article class="card" aria-label="${p.name}">
+        <div class="img" style="background: radial-gradient(800px 240px at 50% -40%, ${p.color}, transparent 70%), linear-gradient(135deg, #fff, ${p.color});">
+          <span>${p.emoji}</span>
+          <button class="btn-icon" aria-label="Wishlist" data-heart="${p.id}" style="position:absolute;top:10px;right:10px;${inWish?'background:var(--brand);color:#fff':''}">❤</button>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <strong>${p.name}</strong>
+            <span class="badge">${p.rating}★</span>
+          </div>
+          <div class="row">
+            <span class="price">${money(p.price)}</span>
+            <small class="muted">${p.cat}</small>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" data-add="${p.id}">Add to Cart</button>
+            <div class="qty">
+              <button data-dec="${p.id}">−</button>
+              <span id="q${p.id}" style="padding:0 .6rem">${state.cart[p.id]?.qty||0}</span>
+              <button data-inc="${p.id}">＋</button>
+            </div>
+          </div>
+        </div>
+      </article>`
+    }
+
+    function applyFilters(list){
+      return list.filter(p=> (state.cat==='All'||p.cat===state.cat) && p.price<=state.priceMax && (p.name+" "+p.tags.join(' ')).toLowerCase().includes(state.query))
+        .sort((a,b)=>{
+          if(state.sort==='lh') return a.price-b.price;
+          if(state.sort==='hl') return b.price-a.price;
+          if(state.sort==='new') return new Date(b.date)-new Date(a.date);
+          return b.pop-a.pop;
+        })
+    }
+
+    function render(){
+      const list = applyFilters(products)
+      shopEl.innerHTML = list.map(card).join('');
+      // Attach events for dynamic elements
+      shopEl.querySelectorAll('[data-add]').forEach(btn=>btn.onclick=()=>addToCart(+btn.dataset.add))
+      shopEl.querySelectorAll('[data-inc]').forEach(btn=>btn.onclick=()=>changeQty(+btn.dataset.inc,1))
+      shopEl.querySelectorAll('[data-dec]').forEach(btn=>btn.onclick=()=>changeQty(+btn.dataset.dec,-1))
+      shopEl.querySelectorAll('[data-heart]').forEach(btn=>btn.onclick=()=>toggleWish(+btn.dataset.heart,btn))
+    }
+
+    // ---------- Cart Logic ----------
+    function persist(){ localStorage.setItem('flowera_cart', JSON.stringify(state.cart)); localStorage.setItem('flowera_wish', JSON.stringify(state.wish)); }
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!state.cart[id]) state.cart[id] = {p, qty:0};
+      state.cart[id].qty++;
+      document.getElementById('q'+id).textContent = state.cart[id].qty;
+      updateCart(); persist(); showToast('Added to cart');
+    }
+    function changeQty(id,delta){ if(!state.cart[id] && delta<0) return; const item = state.cart[id]||(state.cart[id]={p:products.find(x=>x.id===id),qty:0}); item.qty=Math.max(0,(item.qty||0)+delta); if(item.qty===0) delete state.cart[id]; const qEl=document.getElementById('q'+id); if(qEl) qEl.textContent=item.qty||0; updateCart(); persist(); }
+    function toggleWish(id,btn){ const i = state.wish.indexOf(id); if(i>-1) state.wish.splice(i,1); else state.wish.push(id); if(btn){ btn.style.background = state.wish.includes(id)?'var(--brand)':''; btn.style.color = state.wish.includes(id)?'#fff':''; } persist(); }
+
+    function shipping(sub){ return sub>=799?0:59 }
+
+    function updateCart(){
+      const lines = Object.values(state.cart);
+      const count = lines.reduce((n,i)=>n+i.qty,0);
+      document.getElementById('cartCount').textContent = count;
+      const sub = lines.reduce((s,i)=> s + i.p.price * i.qty, 0);
+      document.getElementById('subTotal').textContent = money(sub);
+      const del = shipping(sub); document.getElementById('delivery').textContent = del?money(del):'FREE';
+      let total = sub + del;
+      const code = document.getElementById('coupon').value.trim().toUpperCase();
+      let discount=0; if(code==='FLOWERA10' && sub>=999){ discount = Math.round(sub*0.10); }
+      document.getElementById('grand').textContent = money(total - discount);
+
+      const holder = document.getElementById('cartLines');
+      holder.innerHTML = lines.length? lines.map(({p,qty})=>`<div class="line" style="align-items:flex-start">
+        <div>
+          <div style="font-weight:600">${p.name}</div>
+          <small class="muted">${money(p.price)} × ${qty}</small>
+        </div>
+        <div style="display:flex;gap:.4rem;align-items:center">
+          <button class="btn-icon" onclick="changeQty(${p.id},-1)">−</button>
+          <strong>${qty}</strong>
+          <button class="btn-icon" onclick="changeQty(${p.id},1)">＋</button>
+        </div>
+      </div>`).join('') : '<div class="muted">Your cart is empty.</div>'
+    }
+
+    // ---------- Events ----------
+    document.getElementById('search').addEventListener('input', e=>{ state.query = e.target.value.toLowerCase(); render(); })
+    document.getElementById('sort').onchange = e=>{ state.sort = e.target.value; render(); }
+    const range = document.getElementById('priceRange');
+    range.oninput = ()=>{ state.priceMax = +range.value; priceBadge.textContent = `Up to ₹${state.priceMax}`; render(); }
+
+    cartBtn.onclick = ()=>{ cartEl.classList.add('open'); cartEl.setAttribute('aria-hidden','false') }
+    document.getElementById('closeCart').onclick = ()=>{ cartEl.classList.remove('open'); cartEl.setAttribute('aria-hidden','true') }
+    document.getElementById('clear').onclick = ()=>{ if(confirm('Clear cart?')){ state.cart={}; persist(); updateCart(); render(); } }
+    document.getElementById('checkout').onclick = ()=>{ if(Object.keys(state.cart).length===0){ alert('Your cart is empty.'); return;} document.getElementById('modal').classList.add('open'); }
+    document.getElementById('closeModal').onclick = ()=> document.getElementById('modal').classList.remove('open')
+    document.getElementById('checkoutForm').onsubmit = (e)=>{ e.preventDefault(); const data = Object.fromEntries(new FormData(e.target).entries()); document.getElementById('modal').classList.remove('open'); state.cart={}; persist(); updateCart(); render(); alert(`Thank you, ${data.name}! Your Flowera order is placed.\nDelivery: ${data.slot}`); }
+
+    // Newsletter & Theme
+    document.getElementById('newsBtn').onclick = ()=>{ const v = document.getElementById('newsEmail').value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return alert('Enter a valid email'); showToast('Subscribed!'); document.getElementById('newsEmail').value=''; }
+    document.getElementById('themeToggle').onclick = ()=>{ const root = document.documentElement; const next = root.getAttribute('data-theme')==='dark'?'light':'dark'; root.setAttribute('data-theme',next); }
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render(); updateCart();
+  </script>
+</body>
+</html>
